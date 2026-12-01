@@ -1,0 +1,147 @@
+lang-version: 3
+event-name: "&#E700FFН&#EC04E5а &#F50CB1а&#F91097б&#FE147Dо&#F91097р&#F50CB1д&#F008CBа&#EC04E5ж&#E700FF!"
+prefix: "&#00ACFF⌈ Энд ⌋ &f"
+no-permission: "{prefix}У вас нет прав для этого."
+player-only: "{prefix}Команда доступна только игрокам."
+unknown-sub: "{prefix}Неизвестная подкоманда. Используйте &#00ACFF/end help&f."
+reloaded: "{prefix}Конфигурация перезагружена."
+help:
+  - "&#00ACFF⌈ MirageEndEvent ⌋ &f• команды"
+  - "&#00ACFF/end &f— статус • &#00ACFF/end join &f— войти • &#00ACFF/end leave &f— выйти"
+  - "&#00ACFF/end top &f— топ яиц дракона"
+  - "&#00ACFF/egg price &f• &#00ACFF/egg swap &f• &#00ACFF/egg claim"
+  - "&#00ACFF/end start|stop|regen|reload &f— управление"
+  - "&#00ACFF/end loot <категория> &f• &#00ACFF/end giveegg <игрок> [цена]"
+  - "&#00ACFF/end safezone <setpos1|setpos2|radius <n>>"
+time: {d: "д", h: "ч", m: "м", s: "с"}
+
+access:
+  closed: "{prefix}«Энд» закрыт. До «{event}&f» осталось &#00ACFF{time}&f."
+  not-ready: "{prefix}Мир Энда сейчас недоступен."
+  joined: "{prefix}Вы прибыли в «Энд». Сражайтесь за Яйцо дракона!"
+  left: "{prefix}Вы покинули «Энд»."
+  combat-tag: "{prefix}Нельзя использовать это в бою."
+  kicked-out: "{prefix}Событие завершено — вы возвращены на спавн."
+  locked: "{prefix}&cОШИБКА: &fмир «Энд» полностью заблокирован администрацией. Вход невозможен."
+
+status:
+  locked: "{prefix}&cМир «Энд» заблокирован администрацией &f(lock.enabled)&c — вход невозможен."
+  active: "{prefix}{event}&f &#00ACFFактивен&f. До конца: &#00ACFF{time}&f. Вход: &#00ACFF/end join&f."
+  closed: "{prefix}{event}&f закрыт. До старта: &#00ACFF{time}&f."
+  unknown: "{prefix}{event}&f закрыт. Расписание не задано."
+
+event:
+  locked-start: "{prefix}&cОШИБКА: &fзапуск события невозможен — Энд заблокирован (lock.enabled). Снимите блокировку: /end lock off."
+  already: "{prefix}Событие уже запущено или подготавливается."
+  not-active: "{prefix}Событие сейчас не активно."
+  prepare-failed: "{prefix}Не удалось подготовить мир Энда. Смотрите консоль."
+  regen-started: "{prefix}Перегенерация мира запущена…"
+  regen-done: "{prefix}Мир Энда перегенерирован."
+  regen-failed: "{prefix}Перегенерация не удалась (выгрузка мира невозможна? поставьте allow-end=false). Смотрите консоль."
+  regen-busy: "{prefix}Нельзя перегенерировать во время события или подготовки."
+  start-title: "{event}"
+  start-subtitle: "&fВход открыт • &#00ACFF/end join"
+  start-chat:
+    - ""
+    - "&#00ACFF⌈ СОБЫТИЕ НАЧАЛОСЬ ⌋ {event}"
+    - "&fСразитесь с драконом за &#00ACFFЯйцо дракона &f— &#00ACFF/end join"
+    - ""
+  stop-chat: "{prefix}Событие {event}&f завершено. Мир закрыт."
+  dragon-shortened: "{prefix}Дракон повержен — событие завершится через &#00ACFF{time}&f."
+
+bossbar:
+  title: "{event} &f• Осталось: &#00ACFF{time} &f•"
+  dragon-alive: "&#00ACFF{hp}%"
+  dragon-dead: "&#00ACFFповержен"
+  dragon-wait: "&#00ACFFпоявляется…"
+
+safezone:
+  enter: "&f⌈ Вы вошли в безопасную зону • &#00ACFFPvP отключено &f⌋"
+  leave: "&f⌈ Вы покинули безопасную зону • &#00ACFFPvP активно &f⌋"
+  no-build: "&f⌈ &#00ACFFСтроительство запрещено в безопасной зоне &f⌋"
+  combat-push: "&f⌈ &#00ACFFВ бою нельзя входить в безопасную зону &f⌋"
+  pos-set: "{prefix}Точка &#00ACFF{n}&f установлена: &#00ACFF{x}, {y}, {z}"
+  radius-set: "{prefix}Радиус сейф-зоны: &#00ACFF{r}"
+  usage: "{prefix}Использование: /end safezone <setpos1|setpos2|radius <n>>"
+
+lock:
+  enabled: "{prefix}&cБлокировка Энда ВКЛЮЧЕНА&f: портал, телепорты и вход закрыты, событие остановлено, игроки выведены."
+  disabled: "{prefix}Блокировка Энда &#00ACFFвыключена&f."
+  status-on: "{prefix}Блокировка Энда: &cвключена&f. Снять: &#00ACFF/end lock off"
+  status-off: "{prefix}Блокировка Энда: &#00ACFFвыключена&f. Включить: &#00ACFF/end lock on"
+  usage: "{prefix}Использование: /end lock <on|off>"
+
+dragon:
+  loot-dropped: "{prefix}С дракона выпал лут (&#00ACFF{count}&f предметов) — ищите на главном острове!"
+  participant-reward: "{prefix}Награда за участие в бою: &#00ACFF{count}&f предметов."
+  killed-header: "{prefix}&#00ACFFДракон Края повержен! &fТоп по урону:"
+  killed-line: "&f  «{rank}» &#00ACFF{player} &f— {damage}"
+  killed-winner: "{prefix}&#00ACFF{player} &fполучает &#00ACFFЯйцо дракона&f!"
+  killed-none: "{prefix}Дракон погиб, но победителя нет."
+  reward-claim: "{prefix}Инвентарь полон — заберите Яйцо командой &#00ACFF/egg claim&f."
+  reward-offline: "{prefix}Вы победили дракона! Заберите Яйцо командой &#00ACFF/egg claim&f."
+
+egg:
+  item-name: "&#00ACFF⌈ Яйцо дракона ⌋"
+  item-lore:
+    - "&fУникальный артефакт события «{event}&f»"
+    - "&fЦена растёт в сундуке в разрешённом мире"
+    - "&#00ACFF/egg price &f— узнать цену • &#00ACFF/egg swap &f— обменять"
+  none-in-hand: "{prefix}Возьмите Яйцо дракона в главную руку."
+  help: "{prefix}/egg <price|swap|claim>"
+  price: "{prefix}Цена яйца: &#00ACFF{price} &fМификов (макс. &#00ACFF{max}&f). {status}"
+  status-growing: "До +{step}: &#00ACFF{next}"
+  status-maxed: "&#00ACFFДостигнут максимум."
+  status-paused: "&#00ACFFРост на паузе&f: {reason}."
+  reason:
+    GROWING: "растёт"
+    MAXED: "максимум"
+    PAUSED_INVENTORY: "яйцо в инвентаре"
+    PAUSED_WORLD: "сундук в неразрешённом мире"
+    PAUSED_GROUND: "яйцо лежит на земле"
+    PAUSED_CLAIM: "яйцо ждёт в /egg claim"
+    UNKNOWN: "местоположение неизвестно"
+  swap-broadcast: "{prefix}Игрок &#00ACFF{player} &fобменял Яйцо дракона на &#00ACFF{points} &fМификов!"
+  swapped: "{prefix}Яйцо обменено на &#00ACFF{points} &fМификов."
+  swap-failed: "{prefix}Не удалось начислить Мифики — яйцо возвращено."
+  claim-empty: "{prefix}Нечего забирать."
+  claim-full: "{prefix}Освободите место в инвентаре."
+  claimed: "{prefix}Яйцо дракона получено."
+  cant-place: "{prefix}Яйцо дракона нельзя ставить как блок."
+  cant-container: "{prefix}Яйцо дракона можно хранить только в сундуке, бочке или шалкере."
+  cant-world: "{prefix}В этом мире яйцо хранить нельзя (разрешены: &#00ACFF{worlds}&f)."
+  cant-interact: "{prefix}Яйцо дракона нельзя сюда класть."
+  returned: "{prefix}&#00ACFFЯйцо дракона вернулось в мир: &f{world} {x}, {y}, {z}"
+  given: "{prefix}Выдано яйцо (&#00ACFF{price}&f) игроку &#00ACFF{player}&f."
+  kind:
+    CONTAINER: "сундук/бочка/шалкер"
+    PLAYER: "у игрока"
+    GROUND: "на земле"
+    CLAIM: "ожидает выдачи"
+    UNKNOWN: "неизвестно"
+  broadcast-header: "&#00ACFF⌈ ЯЙЦА ДРАКОНА ⌋ &f• на сервере: &#00ACFF{count}"
+  broadcast-line: "&f «&#00ACFF{owner}&f» • &#00ACFF{price} &fМификов • &#00ACFF{world} {x}, {y}, {z} &8({kind})"
+  broadcast-footer: "&fПриходите и рейдите базы!"
+  top-line: "&f«{rank}» &#00ACFF{owner} &f• {price} • {world} {x}, {y}, {z}"
+  top-empty: "{prefix}Сейчас нет ни одного Яйца дракона."
+  top-header: "{prefix}Топ яиц дракона:"
+
+voucher:
+  name: "&#00ACFF⌈ Чек на {points} Мификов ⌋"
+  lore: ["&fПКМ — зачислить Мифики на счёт"]
+  redeemed: "{prefix}Зачислено &#00ACFF{points} &fМификов."
+  failed: "{prefix}Не удалось зачислить Мифики."
+
+loot:
+  editor-opened: "{prefix}Редактор пула &#00ACFF{pool}&f открыт."
+  saved: "{prefix}Пул &#00ACFF{pool}&f сохранён."
+  pools: "{prefix}Пулы: &#00ACFF{list}"
+  full: "{prefix}В пуле максимум 45 предметов."
+
+placeholders:
+  status-locked: "заблокирован"
+  status-active: "активен • {time}"
+  status-closed: "закрыт • {time}"
+  yes: "да"
+  no: "нет"
+  none: "-"

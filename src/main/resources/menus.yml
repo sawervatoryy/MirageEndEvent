@@ -1,0 +1,37 @@
+top:
+  title: "&#00ACFF⌈ Яйца дракона ⌋ &f• Топ"
+  entry-name: "&#00ACFF«#{rank}» &f{owner}"
+  entry-lore:
+    - "&fЦена: &#00ACFF{price} &fМификов &8(макс. {max})"
+    - "&fГде: &#00ACFF{kind}"
+    - "&fМир: &#00ACFF{world}"
+    - "&fКоординаты: &#00ACFF{x}, {y}, {z}"
+    - "&fРост цены: &#00ACFF{status}"
+  info-name: "&#00ACFF‹ Всего яиц: &f{count} &#00ACFF›"
+  close-name: "&#00ACFF⌈ Закрыть ⌋"
+
+loot-editor:
+  title: "&#00ACFF⌈ Лут ⌋ &f{pool}"
+  entry-lore:
+    - ""
+    - "&fШанс: &#00ACFF{chance}%"
+    - "&fКоличество: &#00ACFF{min}–{max}"
+    - "&fЛимит в сундуке: &#00ACFF{limit}"
+    - ""
+    - "&#00ACFFЛКМ/ПКМ &f±1% • &#00ACFFShift &f±10%"
+    - "&#00ACFFQ / Ctrl+Q &f±0.1%"
+    - "&#00ACFFЦифры 1-9 &fмакс. количество"
+    - "&#00ACFFF &fлимит в сундуке (0→1→2→3)"
+  info-name: "&#00ACFF‹ Как пользоваться ›"
+  info-lore:
+    - "&fКликните по предмету в своём инвентаре,"
+    - "&fчтобы добавить его копию в пул."
+    - "&fЗакрытие меню — автосохранение."
+  save-name: "&#00ACFF⌈ Сохранить ⌋"
+  remove-name-off: "&f⌈ Режим удаления: &cвыкл &f⌋"
+  remove-name-on: "&f⌈ Режим удаления: &aвкл &f⌋"
+  min-slots-name: "&f⌈ Мин. слотов: &#00ACFF{value} &f⌋"
+  max-slots-name: "&f⌈ Макс. слотов: &#00ACFF{value} &f⌋"
+  slots-lore:
+    - "&#00ACFFЛКМ &f+1 • &#00ACFFПКМ &f-1"
+  close-name: "&#00ACFF⌈ Закрыть ⌋"

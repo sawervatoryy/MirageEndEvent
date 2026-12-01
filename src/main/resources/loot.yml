@@ -1,0 +1,857 @@
+# Пулы лута. Каждый пул привязан к структуре в config.yml (structures.list.<имя>.loot-pool)
+# или к награде дракона (dragon.loot.drop-pool / participant-pool).
+# Правка: вручную здесь (material/name/lore/enchantments) или в игре через GUI:  /end loot <пул>
+#   chance — в процентах (0.01–100) на КАЖДЫЙ слот; amount — "мин-макс"; limit — макс. штук одного предмета в сундуке (0 = без лимита)
+#   voucher-points > 0 — предмет становится чеком на Мифики (ПКМ — зачисление PlayerPoints)
+#   enchantments — ["unbreaking:3"]; для ENCHANTED_BOOK это хранимые чары
+# Новый пул: /end loot <новое_имя> — создаст и сохранит. В GUI помещается до 45 предметов на пул.
+loot-version: 2
+pools:
+  common_dungeon:
+    min-slots: 3
+    max-slots: 7
+    items:
+      end_stone:
+        material: END_STONE
+        amount: 8-24
+        chance: 60
+      purpur:
+        material: PURPUR_BLOCK
+        amount: 8-20
+        chance: 45
+      arrow:
+        material: ARROW
+        amount: 8-24
+        chance: 40
+      bread:
+        material: BREAD
+        amount: 3-8
+        chance: 40
+      cooked_beef:
+        material: COOKED_BEEF
+        amount: 3-6
+        chance: 35
+      iron_ingot:
+        material: IRON_INGOT
+        amount: 2-6
+        chance: 35
+      gold_ingot:
+        material: GOLD_INGOT
+        amount: 2-5
+        chance: 25
+      redstone:
+        material: REDSTONE
+        amount: 4-12
+        chance: 25
+      glowstone_dust:
+        material: GLOWSTONE_DUST
+        amount: 3-8
+        chance: 20
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 1-3
+        chance: 30
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 2-6
+        chance: 25
+      golden_carrot:
+        material: GOLDEN_CARROT
+        amount: 2-5
+        chance: 20
+      golden_apple:
+        material: GOLDEN_APPLE
+        amount: 1-2
+        chance: 12
+      obsidian:
+        material: OBSIDIAN
+        amount: 2-6
+        chance: 18
+      chorus_fruit:
+        material: CHORUS_FRUIT
+        amount: 2-6
+        chance: 30
+      end_rod:
+        material: END_ROD
+        amount: 2-8
+        chance: 25
+      firework:
+        material: FIREWORK_ROCKET
+        amount: 3-10
+        chance: 20
+      book:
+        material: BOOK
+        amount: 1-3
+        chance: 12
+      name_tag:
+        material: NAME_TAG
+        amount: '1'
+        chance: 6
+        limit: 1
+      shulker_shell:
+        material: SHULKER_SHELL
+        amount: 1-2
+        chance: 6
+      diamond:
+        material: DIAMOND
+        amount: 1-2
+        chance: 8
+      book_unbreaking:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 6
+        limit: 1
+        enchantments:
+        - unbreaking:3
+      end_shard:
+        material: AMETHYST_SHARD
+        amount: 1-3
+        chance: 25
+        name: '&#00ACFF⌈ Осколок Энда ⌋'
+        lore:
+        - '&fМелкая реликвия Края'
+      voucher_small:
+        material: PAPER
+        amount: '1'
+        chance: 3
+        limit: 1
+        voucher-points: 25
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 2
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'
+  end_ship:
+    min-slots: 4
+    max-slots: 9
+    items:
+      purpur:
+        material: PURPUR_BLOCK
+        amount: 16-48
+        chance: 60
+      ender_eye:
+        material: ENDER_EYE
+        amount: 2-6
+        chance: 30
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 2-5
+        chance: 35
+      diamond:
+        material: DIAMOND
+        amount: 1-4
+        chance: 25
+      emerald:
+        material: EMERALD
+        amount: 2-6
+        chance: 22
+      gold_block:
+        material: GOLD_BLOCK
+        amount: 1-2
+        chance: 8
+      iron_block:
+        material: IRON_BLOCK
+        amount: 1-2
+        chance: 10
+      firework:
+        material: FIREWORK_ROCKET
+        amount: 6-16
+        chance: 35
+      end_crystal:
+        material: END_CRYSTAL
+        amount: 1-2
+        chance: 6
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 4-10
+        chance: 30
+      golden_apple:
+        material: GOLDEN_APPLE
+        amount: 1-3
+        chance: 18
+      saddle:
+        material: SADDLE
+        amount: '1'
+        chance: 6
+        limit: 1
+      name_tag:
+        material: NAME_TAG
+        amount: 1-2
+        chance: 8
+      arrow:
+        material: ARROW
+        amount: 16-32
+        chance: 30
+      bow_power:
+        material: BOW
+        amount: '1'
+        chance: 4
+        limit: 1
+        enchantments:
+        - power:3
+        - unbreaking:2
+      dragon_breath:
+        material: DRAGON_BREATH
+        amount: 1-2
+        chance: 5
+      netherite_scrap:
+        material: NETHERITE_SCRAP
+        amount: 1-2
+        chance: 5
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 8
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'
+      totem:
+        material: TOTEM_OF_UNDYING
+        amount: '1'
+        chance: 1.5
+        limit: 1
+      ench_apple:
+        material: ENCHANTED_GOLDEN_APPLE
+        amount: '1'
+        chance: 1
+        limit: 1
+      book_feather:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 6
+        limit: 1
+        enchantments:
+        - feather_falling:4
+      book_looting:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 5
+        limit: 1
+        enchantments:
+        - looting:3
+      ship_flag:
+        material: PURPLE_BANNER
+        amount: '1'
+        chance: 8
+        name: '&#00ACFF⌈ Знамя корабля ⌋'
+        lore:
+        - '&fТрофей эндер-пиратов'
+      voucher_medium:
+        material: PAPER
+        amount: '1'
+        chance: 4
+        limit: 1
+        voucher-points: 100
+  treasure_altar:
+    min-slots: 5
+    max-slots: 10
+    items:
+      netherite_scrap:
+        material: NETHERITE_SCRAP
+        amount: 1-3
+        chance: 20
+      ench_apple:
+        material: ENCHANTED_GOLDEN_APPLE
+        amount: '1'
+        chance: 8
+        limit: 1
+      diamond_block:
+        material: DIAMOND_BLOCK
+        amount: 1-3
+        chance: 25
+      diamond:
+        material: DIAMOND
+        amount: 3-8
+        chance: 35
+      emerald:
+        material: EMERALD
+        amount: 4-10
+        chance: 30
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 8-16
+        chance: 35
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 3-8
+        chance: 35
+      shulker_shell:
+        material: SHULKER_SHELL
+        amount: 2-5
+        chance: 20
+      obsidian:
+        material: OBSIDIAN
+        amount: 8-24
+        chance: 30
+      gold_block:
+        material: GOLD_BLOCK
+        amount: 1-3
+        chance: 15
+      totem:
+        material: TOTEM_OF_UNDYING
+        amount: '1'
+        chance: 3
+        limit: 1
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 6
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'
+      netherite_ingot:
+        material: NETHERITE_INGOT
+        amount: '1'
+        chance: 1.5
+        limit: 1
+      shulker_box:
+        material: SHULKER_BOX
+        amount: '1'
+        chance: 5
+        limit: 1
+      beacon:
+        material: BEACON
+        amount: '1'
+        chance: 0.8
+        limit: 1
+      nether_star:
+        material: NETHER_STAR
+        amount: '1'
+        chance: 1
+        limit: 1
+      book_mending:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 4
+        limit: 1
+        enchantments:
+        - mending:1
+      book_unbreaking:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 8
+        limit: 1
+        enchantments:
+        - unbreaking:3
+      book_protection:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 5
+        limit: 1
+        enchantments:
+        - protection:4
+      book_sharpness:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 4
+        limit: 1
+        enchantments:
+        - sharpness:5
+      book_efficiency:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 4
+        limit: 1
+        enchantments:
+        - efficiency:5
+      end_relic:
+        material: ECHO_SHARD
+        amount: '1'
+        chance: 12
+        name: '&#00ACFF⌈ Реликвия Энда ⌋'
+        lore:
+        - '&fСледы древней цивилизации Края'
+      voucher_large:
+        material: PAPER
+        amount: '1'
+        chance: 5
+        limit: 1
+        voucher-points: 250
+      firework:
+        material: FIREWORK_ROCKET
+        amount: 8-24
+        chance: 30
+  buried_dungeon:
+    min-slots: 4
+    max-slots: 8
+    items:
+      bone:
+        material: BONE
+        amount: 4-12
+        chance: 40
+      gunpowder:
+        material: GUNPOWDER
+        amount: 3-10
+        chance: 35
+      tnt:
+        material: TNT
+        amount: 2-6
+        chance: 10
+      blaze_rod:
+        material: BLAZE_ROD
+        amount: 1-3
+        chance: 15
+      iron_ingot:
+        material: IRON_INGOT
+        amount: 3-8
+        chance: 40
+      gold_ingot:
+        material: GOLD_INGOT
+        amount: 2-6
+        chance: 30
+      diamond:
+        material: DIAMOND
+        amount: 1-3
+        chance: 15
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 2-5
+        chance: 30
+      ender_eye:
+        material: ENDER_EYE
+        amount: 1-3
+        chance: 15
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 4-12
+        chance: 30
+      golden_apple:
+        material: GOLDEN_APPLE
+        amount: 1-2
+        chance: 15
+      cobweb:
+        material: COBWEB
+        amount: 2-8
+        chance: 25
+      obsidian:
+        material: OBSIDIAN
+        amount: 4-12
+        chance: 25
+      chorus_flower:
+        material: CHORUS_FLOWER
+        amount: 1-3
+        chance: 12
+      end_rod:
+        material: END_ROD
+        amount: 4-12
+        chance: 25
+      spectral_arrow:
+        material: SPECTRAL_ARROW
+        amount: 6-16
+        chance: 20
+      book_fortune:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 5
+        limit: 1
+        enchantments:
+        - fortune:3
+      book_mending:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 2
+        limit: 1
+        enchantments:
+        - mending:1
+      shulker_shell:
+        material: SHULKER_SHELL
+        amount: 1-3
+        chance: 10
+      skull:
+        material: WITHER_SKELETON_SKULL
+        amount: '1'
+        chance: 2
+        limit: 1
+      totem:
+        material: TOTEM_OF_UNDYING
+        amount: '1'
+        chance: 1.5
+        limit: 1
+      vault_key:
+        material: TRIAL_KEY
+        amount: '1'
+        chance: 8
+        name: '&#00ACFF⌈ Ключ склепа ⌋'
+        lore:
+        - '&fОткрывает… что-то давно забытое'
+      voucher_medium:
+        material: PAPER
+        amount: '1'
+        chance: 4
+        limit: 1
+        voucher-points: 100
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 3
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'
+  dragon_shrine:
+    min-slots: 6
+    max-slots: 11
+    items:
+      netherite_ingot:
+        material: NETHERITE_INGOT
+        amount: '1'
+        chance: 4
+        limit: 1
+      netherite_scrap:
+        material: NETHERITE_SCRAP
+        amount: 2-4
+        chance: 22
+      nether_star:
+        material: NETHER_STAR
+        amount: '1'
+        chance: 3
+        limit: 1
+      totem:
+        material: TOTEM_OF_UNDYING
+        amount: '1'
+        chance: 5
+        limit: 1
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 10
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'
+      beacon:
+        material: BEACON
+        amount: '1'
+        chance: 2
+        limit: 1
+      ench_apple:
+        material: ENCHANTED_GOLDEN_APPLE
+        amount: 1-2
+        chance: 12
+      diamond_block:
+        material: DIAMOND_BLOCK
+        amount: 1-4
+        chance: 30
+      shulker_box:
+        material: SHULKER_BOX
+        amount: '1'
+        chance: 10
+        limit: 1
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 12-32
+        chance: 40
+      end_crystal:
+        material: END_CRYSTAL
+        amount: 2-4
+        chance: 20
+      dragon_head:
+        material: DRAGON_HEAD
+        amount: '1'
+        chance: 2
+        limit: 1
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 4-12
+        chance: 40
+      book_mending:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 8
+        limit: 1
+        enchantments:
+        - mending:1
+      book_sharpness:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 6
+        limit: 1
+        enchantments:
+        - sharpness:5
+      book_protection:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 6
+        limit: 1
+        enchantments:
+        - protection:4
+      book_looting:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 6
+        limit: 1
+        enchantments:
+        - looting:3
+      dragon_scale:
+        material: PRISMARINE_SHARD
+        amount: 1-3
+        chance: 30
+        name: '&#00ACFF⌈ Чешуя дракона ⌋'
+        lore:
+        - '&fТрофей святилища'
+      voucher_large:
+        material: PAPER
+        amount: '1'
+        chance: 8
+        limit: 1
+        voucher-points: 250
+      voucher_huge:
+        material: PAPER
+        amount: '1'
+        chance: 2
+        limit: 1
+        voucher-points: 500
+      firework:
+        material: FIREWORK_ROCKET
+        amount: 8-24
+        chance: 30
+  end_ruins:
+    min-slots: 2
+    max-slots: 5
+    items:
+      purpur:
+        material: PURPUR_BLOCK
+        amount: 4-16
+        chance: 50
+      end_stone_bricks:
+        material: END_STONE_BRICKS
+        amount: 8-24
+        chance: 45
+      end_rod:
+        material: END_ROD
+        amount: 2-6
+        chance: 30
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 1-2
+        chance: 25
+      arrow:
+        material: ARROW
+        amount: 6-16
+        chance: 35
+      bread:
+        material: BREAD
+        amount: 2-6
+        chance: 35
+      iron_nugget:
+        material: IRON_NUGGET
+        amount: 4-16
+        chance: 40
+      gold_nugget:
+        material: GOLD_NUGGET
+        amount: 4-12
+        chance: 35
+      book:
+        material: BOOK
+        amount: 1-2
+        chance: 15
+      chorus_fruit:
+        material: CHORUS_FRUIT
+        amount: 2-5
+        chance: 30
+      string:
+        material: STRING
+        amount: 3-8
+        chance: 25
+      torch:
+        material: TORCH
+        amount: 4-12
+        chance: 30
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 1-4
+        chance: 20
+      emerald:
+        material: EMERALD
+        amount: 1-2
+        chance: 10
+      diamond:
+        material: DIAMOND
+        amount: '1'
+        chance: 3
+        limit: 1
+      end_shard:
+        material: AMETHYST_SHARD
+        amount: 1-2
+        chance: 20
+        name: '&#00ACFF⌈ Осколок Энда ⌋'
+        lore:
+        - '&fМелкая реликвия Края'
+      voucher_small:
+        material: PAPER
+        amount: '1'
+        chance: 2
+        limit: 1
+        voucher-points: 25
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 1.5
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'
+  dragon_drop:
+    min-slots: 4
+    max-slots: 8
+    items:
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 16-32
+        chance: 100
+      obsidian:
+        material: OBSIDIAN
+        amount: 8-24
+        chance: 70
+      diamond:
+        material: DIAMOND
+        amount: 4-10
+        chance: 80
+      netherite_scrap:
+        material: NETHERITE_SCRAP
+        amount: 1-3
+        chance: 40
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 4-12
+        chance: 60
+      shulker_shell:
+        material: SHULKER_SHELL
+        amount: 2-6
+        chance: 50
+      end_crystal:
+        material: END_CRYSTAL
+        amount: 2-4
+        chance: 30
+      ench_apple:
+        material: ENCHANTED_GOLDEN_APPLE
+        amount: 1-2
+        chance: 20
+      dragon_breath:
+        material: DRAGON_BREATH
+        amount: 1-3
+        chance: 25
+      totem:
+        material: TOTEM_OF_UNDYING
+        amount: '1'
+        chance: 15
+        limit: 1
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 15
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'
+      dragon_head:
+        material: DRAGON_HEAD
+        amount: '1'
+        chance: 8
+        limit: 1
+      netherite_ingot:
+        material: NETHERITE_INGOT
+        amount: '1'
+        chance: 3
+        limit: 1
+      book_mending:
+        material: ENCHANTED_BOOK
+        amount: '1'
+        chance: 12
+        limit: 1
+        enchantments:
+        - mending:1
+      dragon_scale:
+        material: PRISMARINE_SHARD
+        amount: 2-6
+        chance: 60
+        name: '&#00ACFF⌈ Чешуя дракона ⌋'
+        lore:
+        - '&fДобыта с поверженного дракона'
+      dragon_fang:
+        material: NAUTILUS_SHELL
+        amount: '1'
+        chance: 25
+        name: '&#00ACFF⌈ Клык дракона ⌋'
+        lore:
+        - '&fТрофей победителей'
+      voucher_medium:
+        material: PAPER
+        amount: '1'
+        chance: 30
+        limit: 2
+        voucher-points: 100
+      firework:
+        material: FIREWORK_ROCKET
+        amount: 8-24
+        chance: 30
+  dragon_participant:
+    min-slots: 2
+    max-slots: 5
+    items:
+      xp_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 4-12
+        chance: 90
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 2-6
+        chance: 60
+      golden_apple:
+        material: GOLDEN_APPLE
+        amount: 1-2
+        chance: 40
+      diamond:
+        material: DIAMOND
+        amount: 1-3
+        chance: 40
+      shulker_shell:
+        material: SHULKER_SHELL
+        amount: 1-2
+        chance: 20
+      end_rod:
+        material: END_ROD
+        amount: 2-8
+        chance: 50
+      obsidian:
+        material: OBSIDIAN
+        amount: 4-12
+        chance: 50
+      firework:
+        material: FIREWORK_ROCKET
+        amount: 4-12
+        chance: 40
+      arrow:
+        material: ARROW
+        amount: 8-24
+        chance: 45
+      chorus_fruit:
+        material: CHORUS_FRUIT
+        amount: 2-6
+        chance: 40
+      end_shard:
+        material: AMETHYST_SHARD
+        amount: 1-3
+        chance: 50
+        name: '&#00ACFF⌈ Осколок Энда ⌋'
+        lore:
+        - '&fНаграда за участие в бою'
+      voucher_small:
+        material: PAPER
+        amount: '1'
+        chance: 40
+        limit: 1
+        voucher-points: 25
+      elytra:
+        material: ELYTRA
+        amount: '1'
+        chance: 3
+        limit: 1
+        name: '&#00ACFF⌈ Крылья Энда ⌋'
+        lore:
+        - '&fЛёгкие крылья из Края'

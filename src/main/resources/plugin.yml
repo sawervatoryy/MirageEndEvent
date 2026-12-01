@@ -1,0 +1,33 @@
+name: MirageEndEvent
+version: '${project.version}'
+main: ru.miragestudio.endevent.MirageEndEvent
+api-version: '1.21'
+authors: [MirageStudio]
+description: Захват Энда — регулярное событие с Яйцом дракона
+depend: [PlayerPoints]
+softdepend: [PlaceholderAPI, WorldEdit, FastAsyncWorldEdit]
+libraries:
+  - org.xerial:sqlite-jdbc:3.46.1.3
+
+commands:
+  endevent:
+    description: Управление событием «Захват Энда»
+    aliases: [end, abordage]
+    usage: /<command> [status|join|leave|top|start|stop|regen|reload|loot|giveegg|safezone]
+  egg:
+    description: Команды Яйца дракона
+    usage: /<command> <price|swap|claim>
+
+permissions:
+  mirageendevent.use:
+    description: Статус, вход и топ яиц
+    default: true
+  mirageendevent.egg:
+    description: Команды /egg
+    default: true
+  mirageendevent.admin:
+    description: Администрирование события
+    default: op
+  mirageendevent.bypass:
+    description: Обход закрытия Энда и защиты сейф-зоны (по умолчанию НИКОМУ, выдайте вручную)
+    default: false
