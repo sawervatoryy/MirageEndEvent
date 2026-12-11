@@ -27,7 +27,10 @@ public final class PapiHook extends PlaceholderExpansion {
         Messages m = plugin.messages();
         EventManager ev = plugin.events();
         return switch (params.toLowerCase()) {
-            case "status" -> ev.isLocked() ? m.raw("placeholders.status-locked") : ev.isActive()
+            // При блокировке тоже показываем время до ближайшего запуска по расписанию.
+            case "status" -> ev.isLocked()
+                    ? m.raw("placeholders.status-locked", "time", ev.untilText())
+                    : ev.isActive()
                     ? m.raw("placeholders.status-active", "time", m.duration(ev.secondsLeft()))
                     : m.raw("placeholders.status-closed", "time", ev.untilText());
             case "time_left" -> ev.isActive() ? m.duration(ev.secondsLeft()) : m.raw("placeholders.none");

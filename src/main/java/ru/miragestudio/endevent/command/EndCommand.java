@@ -1,5 +1,6 @@
 package ru.miragestudio.endevent.command;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -9,15 +10,18 @@ import org.bukkit.entity.Player;
 import ru.miragestudio.endevent.MirageEndEvent;
 import ru.miragestudio.endevent.config.Messages;
 import ru.miragestudio.endevent.egg.EggState;
+import ru.miragestudio.endevent.event.EventManager;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 /** /endevent (/end, /abordage). */
 public final class EndCommand implements CommandExecutor, TabCompleter {
 
     private static final String ADMIN = "mirageendevent.admin";
+    private static final List<String> PUBLIC_SUBS = List.of("status", "join", "leave", "top", "help");
     private static final List<String> SUBS = List.of("status", "join", "leave", "top", "help",
             "start", "stop", "regen", "reload", "loot", "giveegg", "safezone", "lock", "debug");
 
@@ -48,13 +52,14 @@ public final class EndCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
+    /** Статус показывается всегда — и при включённой блокировке (тогда плюс ближайший запуск по расписанию). */
     private void status(CommandSender s) {
         Messages m = plugin.messages();
-        var ev = plugin.events();
+        EventManager ev = plugin.events();
         if (ev.isLocked()) m.send(s, "status.locked");
-        else if (ev.isActive()) m.send(s, "status.active", "time", m.duration(ev.secondsLeft()));
+        if (ev.isActive()) m.send(s, "status.active", "time", m.duration(ev.secondsLeft()));
         else if (ev.secondsUntilStart() < 0) m.send(s, "status.unknown");
-        else m.send(s, "status.closed", "time", ev.untilText());
+        else m.send(s, ev.isLocked() ? "status.next-locked" : "status.closed", "time", ev.untilText());
     }
 
     private void join(CommandSender s) {
@@ -91,7 +96,7 @@ public final class EndCommand implements CommandExecutor, TabCompleter {
         switch (sub) {
             case "start" -> {
                 boolean noRegen = args.length > 1 && args[1].equalsIgnoreCase("noregen");
-                if (plugin.events().state() != ru.miragestudio.endevent.event.EventManager.State.CLOSED) {
+                if (plugin.events().state() != EventManager.State.CLOSED) {
                     m.send(s, "event.already");
                     return;
                 }
@@ -101,7 +106,7 @@ public final class EndCommand implements CommandExecutor, TabCompleter {
                 if (!plugin.events().stop()) m.send(s, "event.not-active");
             }
             case "regen" -> {
-                if (plugin.events().state() != ru.miragestudio.endevent.event.EventManager.State.CLOSED) {
+                if (plugin.events().state() != EventManager.State.CLOSED) {
                     m.send(s, "event.regen-busy");
                     return;
                 }
@@ -142,17 +147,22 @@ public final class EndCommand implements CommandExecutor, TabCompleter {
     private void debug(CommandSender s) {
         var w = plugin.worlds().world();
         var lib = plugin.structures();
-        var j = plugin.configs().config();
-        java.util.function.Consumer<String> out = line -> s.sendMessage(net.kyori.adventure.text.Component.text(line));
+        var cfg = plugin.configs().config();
+        Consumer<String> out = line -> s.sendMessage(Component.text(line));
         out.accept("— MirageEndEvent debug —");
         out.accept("мир: " + plugin.worlds().worldName() + " | загружен: " + (w != null)
-                + (w == null ? "" : " | env=" + w.getEnvironment() + " | генератор=" + (w.getGenerator() == null ? "ВАНИЛЬНЫЙ" : w.getGenerator().getClass().getSimpleName())));
-        out.accept("join-location (конфиг): " + j.getDouble("world.join-location.x") + ", " + j.getDouble("world.join-location.y") + ", " + j.getDouble("world.join-location.z"));
+                + (w == null ? "" : " | env=" + w.getEnvironment() + " | генератор="
+                + (w.getGenerator() == null ? "ВАНИЛЬНЫЙ" : w.getGenerator().getClass().getSimpleName())));
+        out.accept("join-location (конфиг): " + cfg.getDouble("world.join-location.x") + ", "
+                + cfg.getDouble("world.join-location.y") + ", " + cfg.getDouble("world.join-location.z"));
         out.accept("сейф-зона: " + plugin.safeZone().describe());
-        out.accept("структур загружено: " + lib.templates().size() + " " + lib.templates().keySet() + " | включены: " + lib.settings().enabled()
-                + " | fixed: " + lib.settings().fixed().size());
+        out.accept("структур загружено: " + lib.templates().size() + " " + lib.templates().keySet()
+                + " | включены: " + lib.settings().enabled() + " | fixed: " + lib.settings().fixed().size());
+        out.accept("блокировка: " + plugin.events().isLocked() + " | состояние: " + plugin.events().state()
+                + " | до запуска: " + plugin.events().untilText());
         if (w != null) {
-            int jx = (int) Math.floor(j.getDouble("world.join-location.x")), jz = (int) Math.floor(j.getDouble("world.join-location.z"));
+            int jx = (int) Math.floor(cfg.getDouble("world.join-location.x"));
+            int jz = (int) Math.floor(cfg.getDouble("world.join-location.z"));
             int top = w.getHighestBlockYAt(jx, jz);
             out.accept("платформа спавна: самый высокий блок в точке входа y=" + top + " (" + w.getBlockAt(jx, top, jz).getType() + ")");
             for (var f : lib.settings().fixed()) {
@@ -161,8 +171,8 @@ public final class EndCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (s instanceof Player p) {
-            out.accept("вы: " + p.getWorld().getName() + " " + p.getLocation().getBlockX() + "," + p.getLocation().getBlockY() + "," + p.getLocation().getBlockZ()
-                    + " | в сейф-зоне: " + plugin.safeZone().contains(p.getLocation()));
+            out.accept("вы: " + p.getWorld().getName() + " " + p.getLocation().getBlockX() + "," + p.getLocation().getBlockY()
+                    + "," + p.getLocation().getBlockZ() + " | в сейф-зоне: " + plugin.safeZone().contains(p.getLocation()));
         }
     }
 
@@ -209,20 +219,17 @@ public final class EndCommand implements CommandExecutor, TabCompleter {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             for (String sub : SUBS) {
-                boolean adminSub = !List.of("status", "join", "leave", "top", "help").contains(sub);
+                boolean adminSub = !PUBLIC_SUBS.contains(sub);
                 if ((!adminSub || s.hasPermission(ADMIN)) && sub.startsWith(args[0].toLowerCase())) out.add(sub);
             }
-        } else if (s.hasPermission(ADMIN)) {
-            String sub = args[0].toLowerCase();
-            if (args.length == 2) {
-                switch (sub) {
-                    case "loot" -> out.addAll(plugin.loot().poolIds());
-                    case "giveegg" -> Bukkit.getOnlinePlayers().forEach(p -> out.add(p.getName()));
-                    case "safezone" -> out.addAll(List.of("setpos1", "setpos2", "radius"));
-                    case "start" -> out.add("noregen");
-                    case "lock" -> out.addAll(List.of("on", "off"));
-                    default -> { }
-                }
+        } else if (s.hasPermission(ADMIN) && args.length == 2) {
+            switch (args[0].toLowerCase()) {
+                case "loot" -> out.addAll(plugin.loot().poolIds());
+                case "giveegg" -> Bukkit.getOnlinePlayers().forEach(p -> out.add(p.getName()));
+                case "safezone" -> out.addAll(List.of("setpos1", "setpos2", "radius"));
+                case "start" -> out.add("noregen");
+                case "lock" -> out.addAll(List.of("on", "off"));
+                default -> { }
             }
         }
         String last = args[args.length - 1].toLowerCase();

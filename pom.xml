@@ -5,7 +5,7 @@
 
     <groupId>ru.miragestudio</groupId>
     <artifactId>MirageEndEvent</artifactId>
-    <version>0.1</version>
+    <version>0.1.1</version>
     <packaging>jar</packaging>
 
     <properties>

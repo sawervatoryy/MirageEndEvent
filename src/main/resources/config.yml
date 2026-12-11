@@ -1,7 +1,7 @@
-config-version: 4   # не трогайте: по нему плагин обновляет старый конфиг (старый сохраняется как config.yml.bak)
+config-version: 4 # не трогайте: по нему плагин обновляет старый конфиг (старый сохраняется как config.yml.bak)
 
 # ═══════════════════════════════════════════════
-#  MirageEndEvent v0.1 — «На абордаж!»
+#  MirageEndEvent v0.1.1 — «На абордаж!»
 # ═══════════════════════════════════════════════
 
 # ── ПЕРЕКЛЮЧАТЕЛЬ «НАМЁРТВО» ──
@@ -9,26 +9,31 @@ config-version: 4   # не трогайте: по нему плагин обно
 # (игрок получает ошибку), событие не стартует, все, кто внутри, выводятся на спавн.
 # Команда: /end lock on|off
 lock:
-  enabled: false
-  allow-bypass: false      # false — не пускает даже владельцев mirageendevent.bypass
+  enabled: true
+  allow-bypass: false # false — не пускает даже владельцев mirageendevent.bypass
 
 world:
-  name: world_the_end              # имя Энд-мира (создаётся плагином само)
-  seed: 0                          # 0 = новый случайный сид при каждой перегенерации
-  spawn-world: world               # на спавн какого мира выводятся игроки
+  name: world_the_end # имя Энд-мира (создаётся плагином само)
+  seed: 0 # 0 = новый случайный сид при каждой перегенерации
+  spawn-world: world # на спавн какого мира выводятся игроки
   # Точка высадки = центр платформы спавна = центр сейф-зоны. Платформа и обсидиановый мост до
   # главного острова строятся генератором вокруг этой точки (мост идёт прямой к центру мира 0,0).
-  join-location: {x: 0.5, y: 66.0, z: -140.5, yaw: 0.0, pitch: 0.0}
-  border-size: 2000                # 0 = без границы
-  replace-vanilla-end: true        # при старте заменять ванильный Энд с тем же именем кастомным (иначе структур не будет)
-  regen-before-start: true         # перегенерировать мир перед стартом ивента
-  pregenerate-radius-chunks: 6     # предзагрузка чанков вокруг точки входа (асинхронно)
+  join-location:
+    x: 0.5
+    y: 66.0
+    z: -140.5
+    yaw: 0.0
+    pitch: 0.0
+  border-size: 2000 # 0 = без границы
+  replace-vanilla-end: true # при старте заменять ванильный Энд с тем же именем кастомным (иначе структур не будет)
+  regen-before-start: true # перегенерировать мир перед стартом ивента
+  pregenerate-radius-chunks: 6 # предзагрузка чанков вокруг точки входа (асинхронно)
   generator:
-    spawn-platform-radius: 14      # радиус платформы спавна (0 = не строить)
+    spawn-platform-radius: 14 # радиус платформы спавна (0 = не строить)
     main-island-radius: 70
     main-island-top-y: 64
     outer-islands-start: 180
-    outer-islands-threshold: 0.25  # чем меньше, тем больше внешних островов
+    outer-islands-threshold: 0.25 # чем меньше, тем больше внешних островов
     outer-islands-base-y: 60
     outer-islands-variation: 25
     outer-islands-max-thickness: 28
@@ -36,135 +41,143 @@ world:
 schedule:
   enabled: true
   timezone: Europe/Moscow
-  times: ["SUNDAY 16:00"]          # формат: ДЕНЬ_НЕДЕЛИ ЧЧ:ММ (можно несколько)
+  times:
+  - SUNDAY 17:00
   duration-minutes: 90
-  regen-lead-minutes: 10           # за сколько минут до старта перегенерировать мир (0 = не заранее)
-  close-after-dragon-death-minutes: 0   # >0 — сократить ивент после смерти дракона
+  regen-after-event: true # после завершения события мир сам перегенерируется и остаётся закрытым до следующего запуска
+  regen-lead-minutes: 10 # за сколько минут до старта перегенерировать мир (0 = не заранее)
+  close-after-dragon-death-minutes: 0 # >0 — сократить ивент после смерти дракона
 
 sounds:
   start: entity.ender_dragon.growl
   stop: block.beacon.deactivate
 
 bossbar:
-  show-to: ALL                     # ALL — всем игрокам, END — только находящимся в Энде
+  show-to: ALL # ALL — всем игрокам, END — только находящимся в Энде
 
 safezone:
-  mode: RADIUS                     # RADIUS (вокруг join-location, т.е. вокруг платформы спавна) или CUBOID (pos1/pos2)
+  mode: RADIUS # RADIUS (вокруг join-location, т.е. вокруг платформы спавна) или CUBOID (pos1/pos2)
   radius: 25.0
   vertical-range: 40.0
-  notify: ACTIONBAR                # ACTIONBAR | TITLE
+  notify: ACTIONBAR # ACTIONBAR | TITLE
   combat-tag-seconds: 15
-  # pos1: {x: 0, y: 0, z: 0}       # задаются командами /end safezone setpos1|setpos2
-  # pos2: {x: 0, y: 0, z: 0}
+# pos1: {x: 0, y: 0, z: 0}       # задаются командами /end safezone setpos1|setpos2
+# pos2: {x: 0, y: 0, z: 0}
 
 dragon:
   health: 1000.0
-  damage-multiplier: 1.0           # множитель урона дракона по игрокам
-  spawn-location: {x: 0.5, y: 100.0, z: 0.5}
-  crystals: true                   # кристаллы на колоннах (fixed-структуры с crystal: true) лечат дракона
-  reward-full-inventory: CLAIM     # CLAIM (/egg claim) | DROP (под ноги)
+  damage-multiplier: 1.0 # множитель урона дракона по игрокам
+  spawn-location:
+    x: 0.5
+    y: 100.0
+    z: 0.5
+  crystals: true # кристаллы на колоннах (fixed-структуры с crystal: true) лечат дракона
+  reward-full-inventory: CLAIM # CLAIM (/egg claim) | DROP (под ноги)
   top-lines: 3
   # Ванильное Яйцо дракона при убийстве ВСЕГДА удаляется (блок, падающий блок и предмет без метки плагина).
   # Лут дракона (пулы настраиваются в loot.yml и GUI: /end loot dragon_drop, /end loot dragon_participant):
   loot:
-    drop-pool: dragon_drop         # выпадает на главном острове после смерти дракона
-    drop-rolls: 2                  # сколько раз «бросить» пул
-    participant-pool: dragon_participant   # лично каждому участнику боя (кладётся в инвентарь)
+    drop-pool: dragon_drop # выпадает на главном острове после смерти дракона
+    drop-rolls: 2 # сколько раз «бросить» пул
+    participant-pool: dragon_participant # лично каждому участнику боя (кладётся в инвентарь)
     participant-rolls: 1
-    participant-min-damage: 50.0   # минимальный урон дракону для награды участника
+    participant-min-damage: 50.0 # минимальный урон дракону для награды участника
 
 egg:
   start-price: 777
   max-price: 1500
-  growth-interval-seconds: 180     # раз в 3 минуты...
-  growth-amount: 1                 # ...+1 Мифик
+  growth-interval-seconds: 180 # раз в 3 минуты...
+  growth-amount: 1 # ...+1 Мифик
   broadcast-interval-minutes: 10
   broadcast-max-lines: 10
 
 egg-storage:
-  allowed-worlds: ["world"]        # рост цены только в сундуках/бочках/шалкерах этих миров
-  block-store-in-disallowed-worlds: true   # true — запретить класть, false — только пауза роста
+  allowed-worlds:
+  - world
+  block-store-in-disallowed-worlds: true # true — запретить класть, false — только пауза роста
 
 top:
   use-gui: true
 
 loot:
-  default-chance: 10.0             # шанс (%) для предмета, добавленного через GUI-редактор
+  default-chance: 10.0 # шанс (%) для предмета, добавленного через GUI-редактор
 
 structures:
   enabled: true
-  builtin-altar: true              # встроенный «алтарь сокровищ» (работает без файлов)
-  spacing-chunks: 10               # размер ячейки сетки: 1 попытка структуры на ячейку
+  builtin-altar: true # встроенный «алтарь сокровищ» (работает без файлов)
+  spacing-chunks: 10 # размер ячейки сетки: 1 попытка структуры на ячейку
   chance-percent: 60
-  min-distance-from-center: 45     # случайные структуры не ближе к центру мира, чем N блоков
-  spawner-mobs: [ENDERMAN, ENDERMITE]
+  min-distance-from-center: 45 # случайные структуры не ближе к центру мира, чем N блоков
+  spawner-mobs:
+  - ENDERMAN
+  - ENDERMITE
   # Встроенные структуры (tools/generate_structures.py) копируются в plugins/MirageEndEvent/structures/ при первом запуске.
   # Своё: положите .nbt (встроенный парсер) или .schem (WorldEdit/FAWE) в эту папку и добавьте запись ниже.
   # Размер до 48×48. carve: true — воздух вырезает породу (подземные данжи).
   # weight: 0 — структура НЕ ставится случайно (используется только в fixed).
   # loot-pool — пул из loot.yml, которым наполняются сундуки структуры (меняется и в игре: /end loot <пул>).
   list:
-    end_ship:            # эндер-корабль: 3 сундука + спавнер в трюме
+    end_ship: # эндер-корабль: 3 сундука + спавнер в трюме
       file: end_ship.nbt
       weight: 30
       loot-pool: end_ship
       y-offset: 1
-    ruined_tower:        # руины башни: 3 сундука, спавнер на верхнем этаже
+    ruined_tower: # руины башни: 3 сундука, спавнер на верхнем этаже
       file: ruined_tower.nbt
       weight: 25
       loot-pool: common_dungeon
       y-offset: 0
-    watchtower:          # дозорная башня: 2 сундука
+    watchtower: # дозорная башня: 2 сундука
       file: watchtower.nbt
       weight: 25
       loot-pool: common_dungeon
       y-offset: 0
-    buried_dungeon:      # погребённый данж: 4 сундука и спавнер, вход — шахта в потолке зала
+    buried_dungeon: # погребённый данж: 4 сундука и спавнер, вход — шахта в потолке зала
       file: buried_dungeon.nbt
       weight: 20
       loot-pool: buried_dungeon
       y-offset: -7
       carve: true
-    dragon_shrine:       # святилище дракона: 5 сундуков, редкое
+    dragon_shrine: # святилище дракона: 5 сундуков, редкое
       file: dragon_shrine.nbt
       weight: 8
       loot-pool: dragon_shrine
       y-offset: 0
-    ruined_arch:         # разрушенная арка с сундуком
+    ruined_arch: # разрушенная арка с сундуком
       file: ruined_arch.nbt
       weight: 30
       loot-pool: end_ruins
       y-offset: 0
-    obelisk:             # декоративный обелиск
+    obelisk: # декоративный обелиск
       file: obelisk.nbt
       weight: 35
       y-offset: 0
-    end_outpost:         # аванпост: стены, 4 башни, донжон с 2 сундуками
+    end_outpost: # аванпост: стены, 4 башни, донжон с 2 сундуками
       file: end_outpost.nbt
       weight: 18
       loot-pool: common_dungeon
       y-offset: 0
-    sunken_crypt:        # подземный склеп: 3 сундука и спавнер (carve)
+    sunken_crypt: # подземный склеп: 3 сундука и спавнер (carve)
       file: sunken_crypt.nbt
       weight: 15
       loot-pool: buried_dungeon
       y-offset: -6
       carve: true
-    ender_library:       # библиотека Края: стеллажи, стол зачарований, 2 сундука
+    ender_library: # библиотека Края: стеллажи, стол зачарований, 2 сундука
       file: ender_library.nbt
       weight: 18
       loot-pool: common_dungeon
       y-offset: 0
-    end_lighthouse:      # маяк: 2 сундука, огонь наверху
+    end_lighthouse: # маяк: 2 сундука, огонь наверху
       file: end_lighthouse.nbt
       weight: 12
       loot-pool: end_ship
       y-offset: 0
-    crystal_spire:       # аметистовый шпиль (декор)
+    crystal_spire: # аметистовый шпиль (декор)
       file: crystal_spire.nbt
       weight: 25
       y-offset: 0
-    dragon_totem:        # тотем дракона (декор)
+    dragon_totem: # тотем дракона (декор)
       file: dragon_totem.nbt
       weight: 14
       y-offset: 0
@@ -188,24 +201,112 @@ structures:
   # crystal: true — на вершине появится кристалл Энда (лечит дракона) при старте события.
   # Платформа спавна (join-location) по умолчанию на z=-140: ворота у моста, пилоны по углам, сторожка у края.
   fixed:
-    gate:      {template: spawn_gate,  x: 0,   z: -127, y: 65}
-    pylon_ne:  {template: spawn_pylon, x: 9,   z: -147, y: 65}
-    pylon_nw:  {template: spawn_pylon, x: -9,  z: -147, y: 65}
-    pylon_se:  {template: spawn_pylon, x: 9,   z: -133, y: 65}
-    pylon_sw:  {template: spawn_pylon, x: -9,  z: -133, y: 65}
-    hut:       {template: spawn_hut,   x: 0,   z: -150, y: 65}
-    pillar_1:  {template: end_pillar,  x: 48,  z: 0,    y: 60, crystal: true}
-    pillar_2:  {template: end_pillar,  x: 34,  z: 34,   y: 60, crystal: true}
-    pillar_3:  {template: end_pillar,  x: 0,   z: 48,   y: 60, crystal: true}
-    pillar_4:  {template: end_pillar,  x: -34, z: 34,   y: 60, crystal: true}
-    pillar_5:  {template: end_pillar,  x: -48, z: 0,    y: 60, crystal: true}
-    pillar_6:  {template: end_pillar,  x: -34, z: -34,  y: 60, crystal: true}
-    pillar_7:  {template: end_pillar,  x: 0,   z: -48,  y: 60, crystal: true}
-    pillar_8:  {template: end_pillar,  x: 34,  z: -34,  y: 60, crystal: true}
+    gate:
+      template: spawn_gate
+      x: 0
+      z: -127
+      y: 65
+    pylon_ne:
+      template: spawn_pylon
+      x: 9
+      z: -147
+      y: 65
+    pylon_nw:
+      template: spawn_pylon
+      x: -9
+      z: -147
+      y: 65
+    pylon_se:
+      template: spawn_pylon
+      x: 9
+      z: -133
+      y: 65
+    pylon_sw:
+      template: spawn_pylon
+      x: -9
+      z: -133
+      y: 65
+    hut:
+      template: spawn_hut
+      x: 0
+      z: -150
+      y: 65
+    pillar_1:
+      template: end_pillar
+      x: 48
+      z: 0
+      y: 60
+      crystal: true
+    pillar_2:
+      template: end_pillar
+      x: 34
+      z: 34
+      y: 60
+      crystal: true
+    pillar_3:
+      template: end_pillar
+      x: 0
+      z: 48
+      y: 60
+      crystal: true
+    pillar_4:
+      template: end_pillar
+      x: -34
+      z: 34
+      y: 60
+      crystal: true
+    pillar_5:
+      template: end_pillar
+      x: -48
+      z: 0
+      y: 60
+      crystal: true
+    pillar_6:
+      template: end_pillar
+      x: -34
+      z: -34
+      y: 60
+      crystal: true
+    pillar_7:
+      template: end_pillar
+      x: 0
+      z: -48
+      y: 60
+      crystal: true
+    pillar_8:
+      template: end_pillar
+      x: 34
+      z: -34
+      y: 60
+      crystal: true
     # главный остров: храм вокруг будущего портала, обелиски по диагоналям, ворота у входа с моста
-    temple:    {template: main_temple, x: 0,   z: 0,   y: 64}
-    obelisk_1: {template: obelisk,     x: 26,  z: 26,  y: 63}
-    obelisk_2: {template: obelisk,     x: -26, z: 26,  y: 63}
-    obelisk_3: {template: obelisk,     x: 26,  z: -26, y: 63}
-    obelisk_4: {template: obelisk,     x: -26, z: -26, y: 63}
-    main_gate: {template: spawn_gate,  x: 0,   z: -66, y: 65}
+    temple:
+      template: main_temple
+      x: 0
+      z: 0
+      y: 64
+    obelisk_1:
+      template: obelisk
+      x: 26
+      z: 26
+      y: 63
+    obelisk_2:
+      template: obelisk
+      x: -26
+      z: 26
+      y: 63
+    obelisk_3:
+      template: obelisk
+      x: 26
+      z: -26
+      y: 63
+    obelisk_4:
+      template: obelisk
+      x: -26
+      z: -26
+      y: 63
+    main_gate:
+      template: spawn_gate
+      x: 0
+      z: -66
+      y: 65

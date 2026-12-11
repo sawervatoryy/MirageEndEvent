@@ -1,11 +1,12 @@
 package ru.miragestudio.endevent.event;
 
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
-import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -21,13 +22,16 @@ import java.time.ZonedDateTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import org.bukkit.World;
 import java.util.Locale;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
-/** Жизненный цикл события: расписание, перегенерация, старт, BossBar-таймер, остановка. */
+/**
+ * Жизненный цикл события: расписание, перегенерация, старт, BossBar-таймер, остановка.
+ * Цикл: [закрыт] → старт по расписанию → [активен] → конец → мир закрывается и САМ перегенерируется → [закрыт].
+ */
 public final class EventManager {
 
     public enum State { CLOSED, PREPARING, ACTIVE }
@@ -45,7 +49,7 @@ public final class EventManager {
     private volatile int regenLeadMin = 10;
     private boolean regenQueued;
     private BossBar bar;
-    private final Set<java.util.UUID> viewers = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> viewers = ConcurrentHashMap.newKeySet();
     private BukkitTask ticker;
 
     public EventManager(MirageEndEvent plugin) {
@@ -84,6 +88,7 @@ public final class EventManager {
         }
         slots = list;
         nextStart = computeNext(ZonedDateTime.now(zone));
+        if (nextStart != null) plugin.getLogger().info("Следующий запуск события: " + nextStart);
     }
 
     private ZonedDateTime computeNext(ZonedDateTime now) {
@@ -107,6 +112,7 @@ public final class EventManager {
             }
             updateBar(now);
         } else if (state == State.CLOSED && scheduleEnabled && nextStart != null) {
+            // Страховка: если мир не «свежий» (например, после рестарта посреди события) — перегенерируем заранее.
             if (!regenQueued && regenLeadMin > 0 && !plugin.worlds().isFresh()
                     && !now.plusMinutes(regenLeadMin).isBefore(nextStart)) {
                 regenQueued = true;
@@ -114,7 +120,7 @@ public final class EventManager {
             }
             if (!now.isBefore(nextStart)) {
                 if (isLocked()) { // намертво закрыто: пропускаем этот запуск
-                    plugin.getLogger().warning("Плановый запуск «На абордаж!» пропущен: включена блокировка (lock.enabled).");
+                    plugin.getLogger().warning("Плановый запуск пропущен: включена блокировка (lock.enabled).");
                     nextStart = computeNext(now);
                 } else {
                     startEvent(true);
@@ -122,6 +128,8 @@ public final class EventManager {
             }
         }
     }
+
+    // ───────────── боссбар ─────────────
 
     private Component barTitle(long left) {
         return plugin.messages().get("bossbar.title",
@@ -211,16 +219,30 @@ public final class EventManager {
         play("sounds.start", "entity.ender_dragon.growl");
     }
 
+    /** Остановка события; мир закрывается и (если schedule.regen-after-event) сам перегенерируется. */
     public boolean stop() {
+        return stop(true);
+    }
+
+    public boolean stop(boolean regenerateAfter) {
         if (state != State.ACTIVE) return false;
         state = State.CLOSED;
         regenQueued = false;
         hideBar();
-        plugin.worlds().evacuate();
         plugin.dragon().cleanup();
         nextStart = computeNext(ZonedDateTime.now(zone));
         Bukkit.getServer().sendMessage(plugin.messages().get("event.stop-chat"));
         play("sounds.stop", "block.beacon.deactivate");
+        CompletableFuture<Void> evacuated = plugin.worlds().evacuate();
+        if (regenerateAfter && plugin.configs().config().getBoolean("schedule.regen-after-event", true)) {
+            // Мир уже закрыт (state = CLOSED); после вывода игроков перегенерируем его к следующему событию.
+            evacuated.thenRunAsync(() -> {
+                plugin.getLogger().info("Событие завершено — перегенерирую мир Энда к следующему запуску…");
+                plugin.worlds().regenerate().thenAccept(ok -> plugin.getLogger().info(ok
+                        ? "Мир Энда перегенерирован и закрыт. До следующего запуска: " + untilText()
+                        : "Перегенерация после события не удалась (см. ошибки выше); мир будет перегенерирован перед стартом."));
+            }, plugin.sync());
+        }
         return true;
     }
 
@@ -264,7 +286,7 @@ public final class EventManager {
         plugin.configs().config().set("lock.enabled", locked);
         plugin.configs().saveConfigAsync();
         if (locked) {
-            stop();
+            stop(false);
             plugin.worlds().evacuate();
         }
     }
